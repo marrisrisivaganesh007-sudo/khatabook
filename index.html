@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khata Book - MARRI PULLAYYA Edition</title>
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --phonepe: #7c3aed;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .app-header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .app-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .vendor-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .vendor-banner h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #60a5fa;
+            letter-spacing: 0.5px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        input[type="password"] {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        button:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            box-shadow: none;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            width: auto;
+            margin-top: 6px;
+        }
+
+        .btn-edit {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-settings {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-biometric {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .person-item {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .person-item:hover {
+            border-color: #475569;
+        }
+
+        .person-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .person-info h3 {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .person-info p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .balance {
+            font-weight: 700;
+            color: var(--danger);
+            font-size: 1.1rem;
+            text-align: right;
+        }
+
+        .balance-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .code-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .details-box {
+            margin-top: 10px;
+            background: var(--surface);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .details-box.active {
+            display: block;
+        }
+
+        .sub-log {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 6px 0;
+            border-left: 2px solid var(--primary);
+            padding-left: 8px;
+            background: rgba(255,255,255,0.02);
+            padding: 4px 8px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .phonepe-tag {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .day-group {
+            margin-bottom: 12px;
+        }
+
+        .day-title {
+            font-weight: 600;
+            color: #60a5fa;
+            font-size: 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .empty-text {
+            color: var(--text-muted);
+            text-align: center;
+            font-style: italic;
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('Service Worker registered! Scope:', reg.scope))
+                .catch(err => console.log('Service Worker registration failed:', err));
+        });
+    }
+</script>
+
+<div class="container">
+    <div class="app-header">
+        <h1>Khata Book</h1>
+        <p>Secure Money Tracking System</p>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginSection" class="card">
+        <h2>Authentication Portal</h2>
+        <div class="form-group">
+            <label for="loginRole">Select Access Level</label>
+            <select id="loginRole" onchange="toggleLoginFields()">
+                <option value="vendor">MARRI PULLAYYA</option>
+                <option value="customer">Customer (Code Access)</option>
+            </select>
+        </div>
+
+        <!-- Vendor Login Fields -->
+        <div id="vendorAuthContainer">
+            <div class="vendor-banner">
+                <h3>Lender: MARRI PULLAYYA</h3>
+            </div>
+            <div class="form-group">
+                <label for="vendorPhone">Vendor Phone Number</label>
+                <input type="tel" id="vendorPhone" placeholder="Enter 10-digit mobile number" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label for="vendorPassword">Vendor PIN / Password</label>
+                <input type="password" id="vendorPassword" placeholder="•••• (default: 1234)">
+            </div>
+
+            <button onclick="handleLogin()" style="margin-top: 6px;">Authenticate Vendor</button>
+            <button type="button" class="btn-biometric" onclick="loginWithBiometrics()">🔓 Login with Fingerprint / FaceID</button>
+        </div>
+
+        <!-- Customer Code Fields -->
+        <div class="form-group hidden" id="customerCodeGroup">
+            <label for="customerCodeInput">Permanent Customer Code</label>
+            <input type="text" id="customerCodeInput" placeholder="e.g. CUST-XXXXXX" style="text-transform: uppercase;">
+            <button onclick="handleLogin()" style="margin-top: 12px;">Login as Customer</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP DASHBOARD -->
+    <div id="appSection" class="hidden">
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-settings" onclick="toggleSettingsModal()" style="flex: 1;">⚙️ Vendor Settings</button>
+            <button class="btn-logout" onclick="logout()" style="flex: 1;">Logout</button>
+        </div>
+        
+        <!-- Vendor Security Settings Modal / Card -->
+        <div id="settingsCard" class="card vendor-only hidden" style="background: rgba(124, 58, 237, 0.05); border-color: rgba(124, 58, 237, 0.2);">
+            <h2>Vendor Security & Profile Settings</h2>
+            
+            <div class="form-group">
+                <label for="updatePhoneInput">Update Phone Number</label>
+                <input type="tel" id="updatePhoneInput" placeholder="Enter new 10-digit number" maxlength="10">
+                <button type="button" class="btn-secondary" onclick="updateVendorPhone()" style="background: var(--primary); color: white; width: 100%; margin-top: 6px;">Save New Phone Number</button>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label for="newCustomPin">Change PIN / Password</label>
+                <input type="password" id="newCustomPin" placeholder="Enter new secure PIN">
+                <button type="button" class="btn-secondary" onclick="updateVendorPin()" style="background: var(--phonepe); color: white; width: 100%; margin-top: 6px;">Update Security PIN</button>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label>Biometric Authentication</label>
+                <button type="button" class="btn-secondary" onclick="registerBiometrics()" style="background: #059669; color: white; width: 100%;">Register Fingerprint / FaceID</button>
+            </div>
+
+            <button type="button" class="btn-secondary" onclick="toggleSettingsModal()" style="background: #475569; color: white; width: 100%; margin-top: 10px;">Close Settings</button>
+        </div>
+
+        <!-- Vendor-Only: Add / Edit Person Form -->
+        <div class="card vendor-only">
+            <h2 id="formTitle">Add New Person</h2>
+            <form id="addPersonForm" onsubmit="savePerson(event)">
+                <input type="hidden" id="editPersonId">
+                <div class="form-group">
+                    <label for="personName">Customer Name</label>
+                    <input type="text" id="personName" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="initialAmount">Initial Credit Amount (₹)</label>
+                    <input type="number" id="initialAmount" placeholder="Enter principal amount" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="initialDate">Given Date</label>
+                    <input type="date" id="initialDate" required>
+                </div>
+                
+                <div id="optionalBacklogSection" class="hidden" style="border-top: 1px dashed var(--border); margin-top: 15px; padding-top: 15px;">
+                    <label style="color: var(--warning); margin-bottom: 8px;">Optional: Back-date a past payment</label>
+                    <div class="form-group">
+                        <label for="backlogAmount">Past Payment Amount (₹)</label>
+                        <input type="number" id="backlogAmount" placeholder="Leave blank if none" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="backlogDate">Past Payment Date</label>
+                        <input type="date" id="backlogDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="backlogMethod">Payment Mode</label>
+                        <select id="backlogMethod">
+                            <option value="Cash">Cash</option>
+                            <option value="PhonePe">PhonePe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="personSubmitBtn" style="margin-top: 10px;">Initialize Account</button>
+                <button type="button" id="cancelEditBtn" class="btn-secondary hidden" onclick="cancelEdit()" style="background:#ef4444; width:100%; margin-top:8px;">Cancel Edit</button>
+            </form>
+        </div>
+
+        <!-- Vendor-Only: Record Daily Payment Form -->
+        <div class="card vendor-only">
+            <h2>Record Transaction</h2>
+            <form id="paymentForm" onsubmit="addPayment(event)">
+                <div class="form-group">
+                    <label for="selectPerson">Select Customer</label>
+                    <select id="selectPerson" required>
+                        <option value="">-- Choose Account --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paymentAmount">Payment Received (₹)</label>
+                    <input type="number" id="paymentAmount" placeholder="Enter amount" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="paymentDate">Transaction Date</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Transaction Channel</label>
+                    <select id="paymentMethod" required>
+                        <option value="Cash">Cash Payment</option>
+                        <option value="PhonePe">PhonePe Transfer</option>
+                    </select>
+                </div>
+                <button type="submit" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">Commit Payment</button>
+            </form>
+        </div>
+
+        <!-- Customers & Balances Dashboard -->
+        <div class="card">
+            <div class="vendor-banner" style="margin-bottom: 15px;">
+                <h3 style="font-size: 0.95rem;">Lender: MARRI PULLAYYA</h3>
+            </div>
+            <h2 id="dashboardTitle">Active Accounts</h2>
+            <div id="personsList">
+                <p class="empty-text">No records found.</p>
+            </div>
+        </div>
+
+        <!-- Day-to-Day Checkup Section -->
+        <div class="card" id="checkupSectionCard">
+            <h2>Activity Logs</h2>
+            <div class="form-group">
+                <label for="filterDate">Filter Date</label>
+                <input type="date" id="filterDate" onchange="updateUI()">
+            </div>
+            <button class="btn-secondary" onclick="clearDateFilter()" style="margin-bottom: 15px; width: 100%;">Reset Filter</button>
+            <div id="dailyCheckupList">
+                <p class="empty-text">No activity recorded yet.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentVendorPhone = localStorage.getItem('khata_active_vendor') || null;
+    let currentRole = localStorage.getItem('khata_current_role') || null;
+    let currentCustomerId = localStorage.getItem('khata_current_customer_id') || null;
+
+    let persons = [];
+    let activityLog = [];
+
+    function loadVendorData() {
+        if (currentVendorPhone) {
+            persons = JSON.parse(localStorage.getItem(`khata_persons_${currentVendorPhone}`)) || [];
+            activityLog = JSON.parse(localStorage.getItem(`khata_logs_${currentVendorPhone}`)) || [];
+        }
+    }
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('initialDate').value = todayStr;
+    document.getElementById('paymentDate').value = todayStr;
+
+    if (currentRole) {
+        if (currentRole === 'vendor' && currentVendorPhone) {
+            loadVendorData();
+        } else if (currentRole === 'customer') {
+            let allKeys = Object.keys(localStorage).filter(k => k.startsWith('khata_persons_'));
+            for (let k of allKeys) {
+                let pList = JSON.parse(localStorage.getItem(k)) || [];
+                let match = pList.find(p => p.id == currentCustomerId);
+                if (match) {
+                    persons = pList;
+                    break;
+                }
+            }
+        }
+        showApp(currentRole);
+    }
+
+    function toggleLoginFields() {
+        const role = document.getElementById('loginRole').value;
+        if (role === 'vendor') {
+            document.getElementById('vendorAuthContainer').classList.remove('hidden');
+            document.getElementById('customerCodeGroup').classList.add('hidden');
+        } else {
+            document.getElementById('vendorAuthContainer').classList.add('hidden');
+            document.getElementById('customerCodeGroup').classList.remove('hidden');
+        }
+    }
+
+    function handleLogin() {
+        const role = document.getElementById('loginRole').value;
+        if (role === 'vendor') {
+            const phone = document.getElementById('vendorPhone').value.trim();
+            const pass = document.getElementById('vendorPassword').value;
+
+            if (phone.length !== 10) {
+                alert('Please enter your 10-digit phone number.');
+                return;
+            }
+
+            const customPassKey = `khata_vendor_pass_${phone}`;
+            const correctPass = localStorage.getItem(customPassKey) || '1234';
+            if (pass !== correctPass) {
+                alert('Incorrect PIN / Password.');
+                return;
+            }
+
+            currentVendorPhone = phone;
+            currentRole = 'vendor';
+            currentCustomerId = null;
+            localStorage.setItem('khata_active_vendor', phone);
+            localStorage.setItem('khata_current_role', 'vendor');
+            loadVendorData();
+        } else {
+            const codeInput = document.getElementById('customerCodeInput').value.trim().toUpperCase();
+            if (!codeInput) {
+                alert('Please enter your permanent customer code.');
+                return;
+            }
+            
+            let allKeys = Object.keys(localStorage).filter(k => k.startsWith('khata_persons_'));
+            let found = null;
+            for (let k of allKeys) {
+                let pList = JSON.parse(localStorage.getItem(k)) || [];
+                found = pList.find(p => p.customerCode === codeInput);
+                if (found) {
+                    persons = pList;
+                    break;
+                }
+            }
+
+            if (!found) {
+                alert('Invalid Code: Customer account not found.');
+                return;
+            }
+            currentRole = 'customer';
+            currentCustomerId = found.id;
+            localStorage.setItem('khata_current_customer_id', currentCustomerId);
+            localStorage.setItem('khata_current_role', 'customer');
+        }
+        showApp(currentRole);
+    }
+
+    function toggleSettingsModal() {
+        const card = document.getElementById('settingsCard');
+        card.classList.toggle('hidden');
+        if (!card.classList.contains('hidden') && currentVendorPhone) {
+            document.getElementById('updatePhoneInput').value = currentVendorPhone;
+        }
+    }
+
+    function updateVendorPhone() {
+        if (!currentVendorPhone) return;
+        const newPhone = document.getElementById('updatePhoneInput').value.trim();
+        if (newPhone.length !== 10) {
+            alert('Please enter a valid 10-digit phone number.');
+            return;
+        }
+        if (newPhone === currentVendorPhone) {
+            alert('This is already your active phone number.');
+            return;
+        }
+
+        // Migrate storage keys to new phone number
+        localStorage.setItem(`khata_persons_${newPhone}`, localStorage.getItem(`khata_persons_${currentVendorPhone}`) || '[]');
+        localStorage.setItem(`khata_logs_${newPhone}`, localStorage.getItem(`khata_logs_${currentVendorPhone}`) || '[]');
+        
+        let oldPass = localStorage.getItem(`khata_vendor_pass_${currentVendorPhone}`) || '1234';
+        localStorage.setItem(`khata_vendor_pass_${newPhone}`, oldPass);
+
+        if (localStorage.getItem(`khata_bio_vendor_${currentVendorPhone}`) === 'true') {
+            localStorage.setItem(`khata_bio_vendor_${newPhone}`, 'true');
+            localStorage.removeItem(`khata_bio_vendor_${currentVendorPhone}`);
+        }
+
+        localStorage.removeItem(`khata_persons_${currentVendorPhone}`);
+        localStorage.removeItem(`khata_logs_${currentVendorPhone}`);
+        localStorage.removeItem(`khata_vendor_pass_${currentVendorPhone}`);
+
+        currentVendorPhone = newPhone;
+        localStorage.setItem('khata_active_vendor', newPhone);
+        loadVendorData();
+
+        alert('Phone number updated successfully for MARRI PULLAYYA!');
+        toggleSettingsModal();
+        updateUI();
+    }
+
+    async function registerBiometrics() {
+        if (!currentVendorPhone) return;
+        if (!window.PublicKeyCredential) {
+            alert('Biometric authentication is not supported on this browser/device.');
+            return;
+        }
+        try {
+            const challenge = new Uint8Array(32);
+            window.crypto.getRandomValues(challenge);
+            const credential = await navigator.credentials.create({
+                publicKey: {
+                    challenge: challenge,
+                    rp: { name: "Khata Book - MARRI PULLAYYA" },
+                    user: {
+                        id: Uint8Array.from(currentVendorPhone, c => c.charCodeAt(0)),
+                        name: currentVendorPhone,
+                        displayName: "MARRI PULLAYYA (" + currentVendorPhone + ")"
+                    },
+                    pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+                    timeout: 60000,
+                    authenticatorSelection: { authenticatorAttachment: "platform" }
+                }
+            });
+            if (credential) {
+                localStorage.setItem(`khata_bio_vendor_${currentVendorPhone}`, 'true');
+                alert('Fingerprint / Biometric authentication successfully registered for MARRI PULLAYYA!');
+            }
+        } catch (e) {
+            alert('Biometric registration cancelled or failed.');
+        }
+    }
+
+    async function loginWithBiometrics() {
+        const phone = document.getElementById('vendorPhone').value.trim();
+        if (phone.length !== 10) {
+            alert('Please enter your phone number first to use fingerprint login.');
+            return;
+        }
+        if (localStorage.getItem(`khata_bio_vendor_${phone}`) !== 'true') {
+            alert('No fingerprint registered for this phone number yet. Please log in with PIN first.');
+            return;
+        }
+        try {
+            const challenge = new Uint8Array(32);
+            window.crypto.getRandomValues(challenge);
+            const assertion = await navigator.credentials.get({
+                publicKey: {
+                    challenge: challenge,
+                    timeout: 60000,
+                    rpId: window.location.hostname || window.location.host
+                }
+            });
+            if (assertion) {
+                currentVendorPhone = phone;
+                currentRole = 'vendor';
+                currentCustomerId = null;
+                localStorage.setItem('khata_active_vendor', phone);
+                localStorage.setItem('khata_current_role', 'vendor');
+                loadVendorData();
+                showApp('vendor');
+            }
+        } catch (e) {
+            alert('Biometric verification failed.');
+        }
+    }
+
+    function updateVendorPin() {
+        if (!currentVendorPhone) return;
+        const newPin = document.getElementById('newCustomPin').value.trim();
+        if (newPin.length < 4) {
+            alert('PIN must be at least 4 digits.');
+            return;
+        }
+        localStorage.setItem(`khata_vendor_pass_${currentVendorPhone}`, newPin);
+        alert('Custom security PIN updated successfully for MARRI PULLAYYA!');
+        document.getElementById('newCustomPin').value = '';
+    }
+
+    function showApp(role) {
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('appSection').classList.remove('hidden');
+
+        const vendorElements = document.querySelectorAll('.vendor-only');
+        const checkupCard = document.getElementById('checkupSectionCard');
+
+        if (role === 'customer') {
+            vendorElements.forEach(el => el.classList.add('hidden'));
+            checkupCard.classList.add('hidden');
+            const cust = persons.find(p => p.id == currentCustomerId);
+            const custName = cust ? cust.name : '';
+            document.getElementById('dashboardTitle').innerText = `Personal Account (${custName})`;
+        } else {
+            vendorElements.forEach(el => el.classList.remove('hidden'));
+            checkupCard.classList.remove('hidden');
+            document.getElementById('dashboardTitle').innerText = `Active Accounts (Lender: MARRI PULLAYYA)`;
+        }
+        updateUI();
+    }
+
+    function logout() {
+        currentRole = null;
+        currentCustomerId = null;
+        localStorage.removeItem('khata_current_role');
+        localStorage.removeItem('khata_current_customer_id');
+        document.getElementById('appSection').classList.add('hidden');
+        document.getElementById('loginSection').classList.remove('hidden');
+        document.getElementById('vendorPassword').value = '';
+        document.getElementById('vendorPhone').value = '';
+    }
+
+    function saveData() {
+        if (currentVendorPhone) {
+            localStorage.setItem(`khata_persons_${currentVendorPhone}`, JSON.stringify(persons));
+            localStorage.setItem(`khata_logs_${currentVendorPhone}`, JSON.stringify(activityLog));
+        }
+    }
+
+    function savePerson(event) {
+        if (currentRole !== 'vendor') return;
+        event.preventDefault();
+        const editId = document.getElementById('editPersonId').value;
+        const name = document.getElementById('personName').value.trim();
+        const initialAmount = parseFloat(document.getElementById('initialAmount').value);
+        const givenDate = document.getElementById('initialDate').value;
+        const timestamp = new Date().toLocaleString();
+
+        if (editId) {
+            const person = persons.find(p => p.id == editId);
+            if (person) {
+                person.name = name;
+                person.initialAmount = initialAmount;
+                person.givenDate = givenDate;
+
+                const backlogAmt = parseFloat(document.getElementById('backlogAmount').value);
+                const backlogDate = document.getElementById('backlogDate').value;
+                const backlogMethod = document.getElementById('backlogMethod').value;
+
+                if (!isNaN(backlogAmt) && backlogAmt > 0 && backlogDate) {
+                    person.payments.push({
+                        amount: backlogAmt,
+                        method: backlogMethod,
+                        date: backlogDate,
+                        time: `${backlogDate} (Backlogged)`
+                    });
+                    activityLog.unshift({
+                        date: backlogDate,
+                        text: `Added past payment of ₹${backlogAmt} via ${backlogMethod} for ${name}`,
+                        time: timestamp
+                    });
+                }
+
+                activityLog.unshift({
+                    date: givenDate,
+                    text: `Updated details for "${name}" (Principal: ₹${initialAmount})`,
+                    time: timestamp
+                });
+            }
+            cancelEdit();
+        } else {
+            const uniqueCode = 'CUST-' + Math.floor(100000 + Math.random() * 900000);
+            const newPerson = {
+                id: Date.now(),
+                customerCode: uniqueCode,
+                name: name,
+                initialAmount: initialAmount,
+                givenDate: givenDate,
+                payments: [],
+                createdAt: timestamp
+            };
+            persons.push(newPerson);
+            activityLog.unshift({
+                date: givenDate,
+                text: `Created account for "${name}" with code ${uniqueCode} (Initial: ₹${initialAmount} on ${givenDate})`,
+                time: timestamp
+            });
+            document.getElementById('addPersonForm').reset();
+            document.getElementById('initialDate').value = todayStr;
+            alert(`Account Initialized Successfully!\nPermanent Access Code for ${name}: ${uniqueCode}`);
+        }
+
+        saveData();
+        updateUI();
+    }
+
+    function editPerson(id) {
+        const person = persons.find(p => p.id === id);
+        if (person) {
+            document.getElementById('editPersonId').value = person.id;
+            document.getElementById('personName').value = person.name;
+            document.getElementById('initialAmount').value = person.initialAmount;
+            document.getElementById('initialDate').value = person.givenDate || todayStr;
+            
+            document.getElementById('optionalBacklogSection').classList.remove('hidden');
+            document.getElementById('backlogDate').value = todayStr;
+
+            document.getElementById('formTitle').innerText = "Edit Account Details";
+            document.getElementById('personSubmitBtn').innerText = "Save Changes";
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function cancelEdit() {
+        document.getElementById('editPersonId').value = '';
+        document.getElementById('addPersonForm').reset();
+        document.getElementById('initialDate').value = todayStr;
+        document.getElementById('optionalBacklogSection').classList.add('hidden');
+        document.getElementById('formTitle').innerText = "Add New Person";
+        document.getElementById('personSubmitBtn').innerText = "Initialize Account";
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function addPayment(event) {
+        if (currentRole !== 'vendor') return;
+        event.preventDefault();
+        const personId = parseInt(document.getElementById('selectPerson').value);
+        const paymentAmount = parseFloat(document.getElementById('paymentAmount').value);
+        const paymentDate = document.getElementById('paymentDate').value;
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const timestamp = new Date().toLocaleString();
+
+        const person = persons.find(p => p.id === personId);
+        if (person) {
+            person.payments.push({
+                amount: paymentAmount,
+                method: paymentMethod,
+                date: paymentDate,
+                time: timestamp
+            });
+
+            activityLog.unshift({
+                date: paymentDate,
+                text: `Received ₹${paymentAmount} via ${paymentMethod} from ${person.name}`,
+                time: timestamp
+            });
+
+            saveData();
+            updateUI();
+            document.getElementById('paymentForm').reset();
+            document.getElementById('paymentDate').value = todayStr;
+        }
+    }
+
+    function toggleDetails(id) {
+        const box = document.getElementById(`details-${id}`);
+        box.classList.toggle('active');
+    }
+
+    function clearDateFilter() {
+        document.getElementById('filterDate').value = '';
+        updateUI();
+    }
+
+    function updateUI() {
+        const selectDropdown = document.getElementById('selectPerson');
+        const personsListDiv = document.getElementById('personsList');
+        const dailyCheckupDiv = document.getElementById('dailyCheckupList');
+        const selectedDateFilter = document.getElementById('filterDate').value;
+
+        if (selectDropdown) {
+            selectDropdown.innerHTML = '<option value="">-- Choose Account --</option>';
+            persons.forEach(p => {
+                selectDropdown.innerHTML += `<option value="${p.id}">${p.name} (${p.customerCode})</option>`;
+            });
+        }
+
+        let displayPersons = persons;
+        if (currentRole === 'customer' && currentCustomerId) {
+            displayPersons = persons.filter(p => p.id == currentCustomerId);
+        }
+
+        if (displayPersons.length === 0) {
+            personsListDiv.innerHTML = '<p class="empty-text">No records found.</p>';
+        } else {
+            personsListDiv.innerHTML = '';
+            displayPersons.forEach(p => {
+                const totalPaid = p.payments.reduce((sum, pay) => sum + pay.amount, 0);
+                const remaining = p.initialAmount - totalPaid;
+
+                let paymentHistoryHTML = p.payments.length === 0 
+                    ? '<p class="sub-log">No transactions logged yet.</p>' 
+                    : p.payments.map(pay => {
+                        let methodText = pay.method === 'PhonePe' ? '<span class="phonepe-tag">PhonePe</span>' : 'Cash';
+                        return `<div class="sub-log">Paid <b>₹${pay.amount}</b> via ${methodText} <span style="display:block; color:var(--text-muted); font-size:0.7rem;">Date: ${pay.date}</span></div>`;
+                    }).join('');
+
+                let editButtonHTML = currentRole === 'vendor' ? `<button class="btn-secondary btn-edit" onclick="editPerson(${p.id})">Edit</button>` : '';
+                let codeDisplay = currentRole === 'vendor' ? `<div class="code-badge">ID Code: ${p.customerCode}</div>` : '';
+
+                personsListDiv.innerHTML += `
+                    <div class="person-item">
+                        <div class="person-header">
+                            <div class="person-info">
+                                <h3>${p.name}</h3>
+                                <p>Principal: ₹${p.initialAmount} (Given: ${p.givenDate || 'N/A'})</p>
+                                <p>Cleared: ₹${totalPaid}</p>
+                                ${codeDisplay}
+                            </div>
+                            <div class="balance">
+                                ₹${remaining}
+                                <div class="balance-label">Remaining</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px; display:flex; gap:6px;">
+                            <button class="btn-secondary" onclick="toggleDetails(${p.id})">View History</button>
+                            ${editButtonHTML}
+                        </div>
+                        <div id="details-${p.id}" class="details-box">
+                            <p style="margin:0 0 6px 0; font-weight:600; color:var(--text-muted); font-size:0.8rem;">Account Created: ${p.createdAt}</p>
+                            <p style="margin:0 0 6px 0; font-weight:600; font-size:0.8rem;">Transaction Timeline:</p>
+                            ${paymentHistoryHTML}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        if (currentRole === 'vendor') {
+            let filteredLogs = activityLog;
+            if (selectedDateFilter) {
+                filteredLogs = activityLog.filter(log => log.date === selectedDateFilter);
+            }
+
+            if (filteredLogs.length === 0) {
+                dailyCheckupDiv.innerHTML = '<p class="empty-text">No activity found for this period.</p>';
+            } else {
+                dailyCheckupDiv.innerHTML = '';
+                let grouped = {};
+                filteredLogs.forEach(log => {
+                    if (!grouped[log.date]) grouped[log.date] = [];
+                    grouped[log.date].push(log);
+                });
+
+                for (let date in grouped) {
+                    let logsHTML = grouped[date].map(l => `
+                        <div style="padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.85rem;">
+                            <div>${l.text}</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top:2px;">Logged at: ${l.time}</div>
+                        </div>
+                    `).join('');
+
+                    dailyCheckupDiv.innerHTML += `
+                        <div class="day-group">
+                            <div class="day-title">Date: ${date}</div>
+                            ${logsHTML}
+                        </div>
+                    `;
+                }
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
