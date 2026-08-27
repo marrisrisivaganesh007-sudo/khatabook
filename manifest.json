@@ -1,18 +1,12 @@
 {
-  "name": "Khata Book - Marriott Pullayya",
-  "short_name": "Khata Book",
-  "description": "Secure money tracking and ledger system for Marriott Pullayya",
-  "start_url": "./index.html",
-  "scope": "./",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "name": "marrisrisivaganesh007-sudo.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "marrisrisivaganesh007-sudo.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "com.marripullayya.khatabook"
 }
