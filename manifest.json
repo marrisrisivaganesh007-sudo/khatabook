@@ -1,6 +1,7 @@
 {
-  "name": "Khata Book",
-  "short_name": "Khata",
+  "name": "Khata Book - Marriott Pullayya",
+  "short_name": "Khata Book",
+  "description": "Secure money tracking and ledger system for Marriott Pullayya",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
